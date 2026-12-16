@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Just Spades: Privacy Policy</title>
-<meta name="description" content="Just Spades: Privacy Policy for Just Spades, an offline Spades card game by Peter Okaru.">
+<meta name="description" content="Just Spades: Privacy Policy for Just Spades, a Spades card game by Peter Okaru, including online play.">
 <style>
 :root{--bg:#2C2D2D;--panel:#353535;--beige:#C6BCB1;--brown:#8B7158;--brown-l:#9C8468;--brown-d:#5E4B39;--ink:#ECE6DF;--soft:#B9B2AA}
 *{box-sizing:border-box}
@@ -35,12 +35,35 @@ footer{text-align:center;color:var(--soft);font-size:.85rem;padding:20px;border-
 <header><div class="logo">&#9824; <span>Just</span> Spades</div><nav><a href="support.html">Support</a><a href="privacy.html" class="on">Privacy Policy</a></nav></header>
 <main>
 <h1>Just Spades: Privacy Policy</h1>
-<p><strong>Effective date:</strong> October 25, 2026</p>
-<p>Just Spades is a card game made by Peter Okaru. This policy covers the Just Spades app on Android (package <code>com.karu.justspades</code>) and iOS.</p>
+<p><strong>Effective date:</strong> December 15, 2026</p>
+<p>Just Spades is a card game made by Peter Okaru. This policy covers the Just Spades app on Android (package <code>com.karu.justspades</code>) and iOS, including online play.</p>
 <h2>The short version</h2>
-<p>You play offline against three computer players. There are no accounts, no ads, no analytics, no crash-reporting tools, and no in-app purchases. The game itself never connects to the internet. The only time the app sends anything is when you choose to send feedback with the optional <strong>Feedback</strong> button (see below).</p>
-<h2>What the app collects</h2>
-<p>Nothing, unless you choose to send feedback. The app doesn't send any information about you, your device, or how you play in the background.</p>
+<p>You can play offline against three computer players without an account. Online play is optional: to play with other people you sign in with Google or Facebook and pick a handle. There are no ads, no analytics, no crash-reporting tools, and no in-app purchases, and I don't sell your information. I collect only what's needed to run your account and online games, plus feedback you choose to send.</p>
+<h2>Playing offline</h2>
+<p>Offline games never need an account. Playing offline doesn't send any information about you, your device, or how you play. The only time the app sends anything during offline play is when you choose to send feedback (see "Optional tester feedback" below).</p>
+<h2>Accounts and sign-in</h2>
+<p>Online play uses an account. You sign in with <strong>Google</strong> or <strong>Facebook</strong> through <strong>Amazon Cognito</strong>, AWS's sign-in service. The sign-in page opens in your phone's browser, so the app never sees your Google or Facebook password.</p>
+<p>The sign-in asks for your basic profile information and email address (the <code>openid</code>, <code>email</code> and <code>profile</code> permissions). Cognito keeps your sign-in account and gives it a unique account ID. It may also hold the email address, name and profile picture link that Google or Facebook share at sign-in. The game server uses the account ID to recognize you. It doesn't save your email address or your Google or Facebook name.</p>
+<p>After signing in, you choose a <strong>handle</strong> (3 to 16 letters, numbers or underscores). My game server saves your handle together with your Cognito account ID, plus the date it was created, in a PostgreSQL database on Amazon RDS. You can change your handle at any time.</p>
+<p><strong>Profile picture.</strong> If your Google or Facebook account has a profile picture, the app and the game server read the link to it from your sign-in. The picture itself isn't copied or stored on my server. Your phone, and the phones of the other people at your table, load it straight from Google or Facebook.</p>
+<p>To keep you signed in, the app stores your sign-in tokens on your phone until you sign out or delete your account.</p>
+<h2>What other players see</h2>
+<p>When you play online, the other people at your table, including people watching, can see:</p>
+<ul>
+<li>Your <strong>handle</strong> and your <strong>profile picture</strong>, if you have one.</li>
+<li>Whether you're connected or reconnecting, and which seat you're in.</li>
+<li>Your bids, the cards you play and how you play them (a gentle play, a toss or a slam), and your team's scores.</li>
+<li>The quick chat phrases you send.</li>
+<li>If you leave a game before it ends, that you left. Leaving early counts as a loss for you, and other players at the table can see it.</li>
+</ul>
+<p>The app also receives an internal account ID for each player at the table, which it uses to tell players apart. Your email address and your Google or Facebook name are never shown to other players.</p>
+<p>In <strong>Find a Game</strong>, any signed-in player can see the open tables: the table's name, the creator's handle, the rules, how many seats are taken, how many people are watching, and whether the table is private. Public tables can be joined by anyone. Private tables need the room password, which the host shares.</p>
+<h2>Online play data</h2>
+<p>Online games run on my game server at <code>play.playjustspades.com</code>, hosted on Amazon Web Services (AWS) in the US East (Ohio) region. While a table is open, the server keeps the table in memory: who is seated or watching, their handles and picture links, the game itself, the quick chat phrases, and who left early. This includes the result of a finished game, where leaving early counts as a loss for the player who left. A finished table closes about 30 seconds later, and all of this is discarded when the table closes or the server restarts.</p>
+<p><strong>Chat.</strong> Online chat offers a fixed list of quick phrases, such as "Nice play!" or "Good game". The app sends only the phrase you picked, and the server passes it on to everyone at the table. You can't type your own messages, and chat messages aren't saved.</p>
+<p><strong>Results and stats.</strong> Online game results and stats aren't saved to the database yet. Offline game stats are kept only on your phone.</p>
+<p><strong>Room passwords.</strong> For a private table, the server keeps only a scrambled (scrypt) version of the password, in memory, while the table is open. Passwords aren't saved to the database.</p>
+<p><strong>Logs.</strong> Like most web servers, the server sees your device's IP address when your phone connects. The game server's own log records startup and database status, account API errors, and that an account was deleted (without the handle or sign-in token). It doesn't log chat or game moves.</p>
 <h2>Optional tester feedback</h2>
 <p>Test versions of the app (and possibly later versions) show a small <strong>Feedback</strong> button. Nothing is sent unless you type a message and tap <strong>Send</strong>. When you do, the app sends the following to me through Formspree, a form-handling service:</p>
 <ul>
@@ -53,34 +76,55 @@ footer{text-align:center;color:var(--soft);font-size:.85rem;padding:20px;border-
 <p>Like any website you connect to, Formspree also receives your device's IP address as part of the connection. Formspree processes the submission under its own privacy policy: <a href="https://formspree.io/legal/privacy-policy">https://formspree.io/legal/privacy-policy</a></p>
 <p>I use feedback only to fix problems and improve the game. I don't sell it, share it with anyone else, or use it for advertising. To have your feedback deleted, email <a href="mailto:support@karuventures.com">support@karuventures.com</a> and tell me roughly when you sent it (and the name or email you entered, if any).</p>
 <h2>What stays on your device</h2>
-<p>The game saves a few small settings on your phone so they're still there next time:</p>
+<p>The game saves a few things on your phone so they're still there next time:</p>
 <ul>
 <li><strong>Your five saved chat responses</strong>, if you edit them.</li>
 <li><strong>Whether bot chat is muted.</strong></li>
-<li><strong>Your sound preferences</strong> (master sound toggle and volume).</li>
+<li><strong>Your sound preferences</strong> (sound toggle, volume and vibration).</li>
+<li><strong>Your saved Custom Game setups</strong>, including look settings.</li>
+<li><strong>Your offline game stats</strong> and which tours you've seen.</li>
 <li><strong>Whether hidden Developer Mode is turned on</strong> (and any developer sound-timing offsets). It's a testing panel, off by default.</li>
+<li><strong>For online play:</strong> your sign-in tokens, your handle, your profile picture link, and whether you were signed in last time.</li>
 </ul>
-<p>These settings never leave your device. The chat itself is between you and the computer players. It's kept in memory only and cleared when you start a new game. A game in progress isn't saved.</p>
-<p>To delete these settings, uninstall the app. On Android you can also clear the app's storage in your phone's settings.</p>
+<p>These stay on your device, except your handle and picture link, which the game server shares with your table as described above. Offline chat is between you and the computer players. It's kept in memory only and cleared when you start a new game. A game in progress isn't saved.</p>
+<p>To delete these, uninstall the app. On Android you can also clear the app's storage in your phone's settings. Signing out removes your sign-in from the phone.</p>
 <h2>Permissions</h2>
 <p>Just Spades never asks for access to your contacts, location, camera, microphone, photos, or files.</p>
 <ul>
 <li><strong>iOS:</strong> the app doesn't show any permission prompts.</li>
-<li><strong>Android:</strong> the app uses one standard install-time permission, <strong>internet access</strong>, used only to send feedback when you tap Send. Microphone, overlay, and storage permissions are blocked on purpose.</li>
+<li><strong>Android:</strong> the app uses standard install-time permissions for internet access, used for feedback, sign-in, online play and updates. Microphone, overlay, and storage permissions are blocked on purpose.</li>
 </ul>
-<h2>App stores and other services</h2>
+<h2>Service providers</h2>
+<p>I use these services to run Just Spades. They process data only to provide their service:</p>
+<ul>
+<li><strong>Amazon Web Services (AWS):</strong> Cognito for sign-in, and EC2 and RDS for the game server and its database, in US East (Ohio).</li>
+<li><strong>Google and Facebook (Meta):</strong> only as sign-in providers. They handle your sign-in under their own privacy policies, and your phone loads profile pictures from them.</li>
+<li><strong>Formspree:</strong> delivers optional feedback to me.</li>
+<li><strong>Expo (EAS Update):</strong> the app checks for small over-the-air updates when it starts. Like any server you connect to, Expo receives your device's IP address and basic app and device details needed to deliver the right update.</li>
+</ul>
+<p>I don't sell your information or use it for advertising.</p>
+<h2>App stores</h2>
 <p>You download and update the game through Google Play or the Apple App Store. Google and Apple may collect standard install, update, and device data under their own privacy policies. If you've agreed to share diagnostics on your device, they may also give me anonymous crash reports and download numbers through their developer consoles. I don't get anything that identifies you.</p>
-<p>The app is built with Expo's EAS build service. The installed app doesn't send anything to Expo.</p>
 <ul>
 <li>Google Privacy Policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
 <li>Apple Privacy Policy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+<li>Meta Privacy Policy: <a href="https://www.facebook.com/privacy/policy/">https://www.facebook.com/privacy/policy/</a></li>
+<li>AWS Privacy Notice: <a href="https://aws.amazon.com/privacy/">https://aws.amazon.com/privacy/</a></li>
 <li>Expo Privacy Policy: <a href="https://expo.dev/privacy">https://expo.dev/privacy</a></li>
 <li>Formspree Privacy Policy: <a href="https://formspree.io/legal/privacy-policy">https://formspree.io/legal/privacy-policy</a></li>
 </ul>
+<h2>Deleting your account and data</h2>
+<ul>
+<li><strong>In the app:</strong> open your online account (tap your handle in Find a Game), tap <strong>Delete Account</strong> and confirm. The app first asks the game server to delete your player record, which removes your handle and its link to your sign-in. Then it deletes your sign-in account in Cognito. Offline games and stats on your phone aren't affected.</li>
+<li><strong>By email:</strong> if you can't use the app, email <a href="mailto:support@karuventures.com">support@karuventures.com</a> from the email address you signed in with, or tell me your handle, and ask me to delete your account.</li>
+</ul>
+<p>Deleting your account doesn't delete feedback you sent earlier. Ask me by email if you'd like that deleted too.</p>
+<h2>Security</h2>
+<p>The app connects to the game server and to sign-in over encrypted connections (HTTPS). The game server checks every sign-in token before it lets anyone use an account or join a table, and it only sends each player the cards they're allowed to see. Private room passwords are stored only as a scrambled hash. The database is reached with a limited account that can only read and write the game's tables. No system is perfectly secure, but I work to keep your information safe.</p>
 <h2>Children</h2>
-<p>Just Spades is meant for players aged 13 and up. It isn't directed at children under 13, and I don't knowingly collect personal information from children under 13. If you believe a child under 13 has sent feedback that includes personal information, email <a href="mailto:support@karuventures.com">support@karuventures.com</a> and I'll delete it.</p>
+<p>Just Spades is meant for players aged 13 and up. It isn't directed at children under 13, and I don't knowingly collect personal information from children under 13. If you believe a child under 13 has created an account or sent feedback that includes personal information, email <a href="mailto:support@karuventures.com">support@karuventures.com</a> and I'll delete it.</p>
 <h2>Changes to this policy</h2>
-<p>Online multiplayer may come in a future version. Before any version that sends more data over the internet is released, I'll update this policy, change the effective date above, and update the privacy details in the app store listings.</p>
+<p>If I change how Just Spades handles information, for example when online game results and stats start being saved, I'll update this policy, change the effective date above, and update the privacy details in the app store listings.</p>
 <h2>Contact</h2>
 <p>If you have questions about this policy, email <a href="mailto:support@karuventures.com">support@karuventures.com</a>.</p>
 <p>Support page: <a href="https://pokaru.github.io/just-spades/support.html">https://pokaru.github.io/just-spades/support.html</a></p>
